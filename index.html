@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ankita's Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+    body {
+      min-height: 100vh;
+      color: #2f3640;
+      transition: background 1s;
+      scroll-behavior: smooth;
+      position: relative;
+      overflow-x: hidden;
+    }
+    /* Animated SVG background */
+    .animated-bg {
+      position: fixed;
+      top: 0; left: 0; width: 100vw; height: 100vh;
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0.7;
+    }
+    header {
+      background: linear-gradient(90deg, #273c75 60%, #00a8ff 100%);
+      color: white;
+      padding: 40px 20px 20px 20px;
+      text-align: center;
+      box-shadow: 0 8px 32px rgba(39,60,117,0.15);
+      position: relative;
+      overflow: hidden;
+      animation: fadeInDown 1s;
+    }
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    header h1 {
+      font-size: 3rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      background: #192a56;
+      padding: 12px 0;
+      box-shadow: 0 2px 8px rgba(25,42,86,0.08);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      animation: fadeIn 1.2s;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 18px;
+      font-weight: 500;
+      font-size: 1.1rem;
+      position: relative;
+      transition: color 0.3s;
+    }
+    nav a::after {
+      content: "";
+      display: block;
+      width: 0;
+      height: 2px;
+      background: #00a8ff;
+      transition: width 0.3s;
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+    }
+    nav a:hover {
+      color: #00a8ff;
+    }
+    nav a:hover::after {
+      width: 100%;
+    }
+    section {
+      padding: 60px 10% 40px 10%;
+      opacity: 0;
+      transform: translateY(40px);
+      animation: sectionFadeIn 1s forwards;
+      animation-delay: 0.5s;
+    }
+    @keyframes sectionFadeIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    section h2 {
+      font-size: 2.2rem;
+      margin-bottom: 24px;
+      color: #273c75;
+      text-align: center;
+      font-weight: 600;
+      letter-spacing: 1px;
+      position: relative;
+      animation: fadeInUp 1.2s;
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .home p {
+      text-align: center;
+      font-size: 1.15rem;
+      line-height: 1.7;
+      color: #353b48;
+      margin-bottom: 30px;
+      animation: fadeIn 1.5s;
+    }
+    .home-img {
+      display: block;
+      margin: 0 auto 20px auto;
+      border-radius: 50%;
+      box-shadow: 0 4px 24px rgba(0,168,255,0.15);
+      transition: transform 0.5s, box-shadow 0.5s;
+      width: 140px;
+      height: 140px;
+      object-fit: cover;
+      border: 5px solid #00a8ff;
+      animation: popIn 1.2s;
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.7); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    /* Floating animated shapes */
+    .shape {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.3;
+      animation: float 8s infinite ease-in-out;
+    }
+    .shape1 { width: 120px; height: 120px; background: #00a8ff; top: 10%; left: 5%; animation-delay: 0s; }
+    .shape2 { width: 80px; height: 80px; background: #273c75; top: 60%; left: 80%; animation-delay: 2s; }
+    .shape3 { width: 60px; height: 60px; background: #0097e6; top: 80%; left: 20%; animation-delay: 4s; }
+    @keyframes float {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-40px) scale(1.1); }
+    }
+    footer {
+      background: linear-gradient(90deg, #273c75 60%, #00a8ff 100%);
+      color: white;
+      text-align: center;
+      padding: 24px;
+      margin-top: 40px;
+      font-size: 1.1rem;
+      letter-spacing: 1px;
+      box-shadow: 0 -4px 16px rgba(39,60,117,0.08);
+      animation: fadeIn 1.5s;
+    }
+  </style>
+</head>
+<body>
+
+  
+  <!-- Animated SVG background -->
+  <svg class="animated-bg" viewBox="0 0 1440 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="bgGrad" x1="0" y1="0" x2="1440" y2="900" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#00a8ff"/>
+        <stop offset="1" stop-color="#dff9fb"/>
+      </linearGradient>
+    </defs>
+    <path d="M0,600 Q720,900 1440,600 L1440,900 L0,900 Z" fill="url(#bgGrad)">
+      <animate attributeName="d" dur="8s" repeatCount="indefinite"
+        values="M0,600 Q720,900 1440,600 L1440,900 L0,900 Z;
+                M0,650 Q720,850 1440,650 L1440,900 L0,900 Z;
+                M0,600 Q720,900 1440,600 L1440,900 L0,900 Z" />
+    </path>
+  </svg>
+
+  <!-- Floating shapes -->
+  <div class="shape shape1"></div>
+  <div class="shape shape2"></div>
+  <div class="shape shape3"></div>
+
+  <header>
+    <h1>Hi, I'm Ankita</h1>
+    <p>Welcome to my Portfolio</p>
+  </header>
+
+  <nav>
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="services.html">Services</a>
+  <a href="projects.html">Projects</a>
+  <a href="contact.html">Contact</a>
+  </nav>
+
+  <section id="home" class="home">
+    <h2>Welcome to My Portfolio</h2>
+    <p style="text-align:center;font-size:1.2rem;line-height:1.7;">Hi, I'm Ankita! Explore my work, skills, and contact info using the navigation above.</p>
+    <div style="text-align:center;margin-top:30px;">
+      <img src="dp.jpeg" alt="Ankita's Photo" class="home-img">
+    </div>
+  </section>
+
+  <footer>
+  <p>© 2025 Ankita | Portfolio Website</p>
+  </footer>
+
+  <!-- No extra JS needed for home page -->
+</body>
+</html>

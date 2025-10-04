@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | Ankita's Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Hi, I'm Ankita</h1>
+    <p>Welcome to my Portfolio</p>
+  </header>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="services.html">Services</a>
+    <a href="projects.html">Projects</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <section id="contact">
+    <h2>Contact</h2>
+    <p style="text-align:center;">Want to connect? Click below:</p>
+    <div style="text-align:center;">
+      <button onclick="showContact()">Show Contact</button>
+      <p id="contact-info" style="margin-top:10px; display:none;">
+        📧 Email: royankita7p0@gmail.com <br>
+        📱 Phone: +91 7318652536
+      </p>
+    </div>
+  </section>
+  <footer>
+    <p>© 2025 Ankita | Portfolio Website</p>
+  </footer>
+  <script>
+    function showContact() {
+      const contact = document.getElementById("contact-info");
+      if (contact.style.display === "none" || contact.style.display === "") {
+        contact.style.display = "block";
+        contact.style.opacity = 0;
+        setTimeout(() => { contact.style.opacity = 1; }, 50);
+      } else {
+        contact.style.opacity = 0;
+        setTimeout(() => { contact.style.display = "none"; }, 300);
+      }
+    }
+  </script>
+</body>
+</html>
